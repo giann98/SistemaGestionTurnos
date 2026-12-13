@@ -1,51 +1,69 @@
 # Herencia
 
-## Aplicación en el sistema
+La herencia expresa una relación de generalización y especialización: una subclase es un tipo de su clase base y puede reutilizar sus atributos y operaciones, además de incorporar características propias. No toda relación entre clases es herencia: implementar una interfaz, como hacen los notificadores del patrón Observer, es una relación de realización y no una herencia entre clases.
 
-En la captura del diagrama de clases general no aparece una relación de herencia. Sin embargo, [lsp.md](../lsp.md) sí propone `TurnoVirtual` como una posible subclase de `Turno`. Por eso, este ejemplo muestra esa extensión como una propuesta del diseño, no como una relación ya incorporada al diagrama original.
+El principio de sustitución de Liskov (**LSP**) establece que una subclase debe poder utilizarse donde se espera su clase base sin incumplir el comportamiento esperado. La herencia puede relacionarse con patrones que usan especializaciones, pero no es necesaria para todos: en el Observer documentado aquí se usa una interfaz, no una jerarquía de clases.
 
-## Relación con SOLID y patrones
+## Ejemplo en el proyecto
 
-- **LSP:** una modalidad especializada debe poder usarse allí donde se espera un `Turno`, conservando el comportamiento esperado, por ejemplo, al confirmar el turno.
-- La relación de generalización/especialización corresponde al concepto de herencia presentado en la unidad de diagramas de clases.
+**Limitación del diseño actual:** el [diagrama de clases del proyecto](../../diagramas/evidencias/diagrama-clases.png) no muestra una relación de herencia entre clases. En consecuencia, no es posible presentar una captura de herencia existente ni afirmar que el proyecto ya la implementa. La clase `TurnoVirtual` se menciona como una posibilidad futura en el [anexo LSP](../lsp.md), pero no está incorporada en el diagrama original.
 
-## UML de la extensión propuesta
+Para ilustrar cómo podría aplicarse la herencia, el siguiente fragmento es una **propuesta**, no una captura del diseño vigente:
 
-```mermaid
-classDiagram
-    class Turno {
-        -estado: String
-        +confirmarTurno()
-    }
-    class TurnoVirtual {
-    }
-    Turno <|-- TurnoVirtual
-```
+[![UML propuesto: TurnoVirtual hereda de Turno](../../diagramas/evidencias/herencia-propuesta.svg)](../../diagramas/evidencias/herencia-propuesta.svg)
 
-La generalización `Turno` → `TurnoVirtual` es la propuesta descrita en [lsp.md](../lsp.md); no se añadió a la captura original. Esta última está disponible en [fundamentos-doo.md](fundamentos-doo.md).
+La imagen del UML propuesto se puede abrir haciendo clic sobre ella.
 
-## Código Java
+Si en el futuro se incorporara la atención virtual, `TurnoVirtual` podría representar un turno que agrega un enlace de reunión. Mantendría los datos y comportamientos comunes de `Turno`, evitando duplicarlos, y el enlace sería su característica especializada. Esa necesidad es hipotética: el caso de uso actual [Solicitar Turno](../introduccion.md) no exige una modalidad virtual.
 
-El ejemplo completo combina la clase base y la extensión propuesta:
+## Ejemplo de Código
+
+El siguiente código es una ilustración de la propuesta; no proviene de una implementación existente. `confirmarTurno()` se utiliza aquí en `Turno` para explicar la herencia, aunque en el diagrama general esa operación figura en `ServicioTurnos`.
 
 ```java
 class Turno {
     private String estado = "Pendiente";
 
-    void confirmarTurno() {
+    public void confirmarTurno() {
         if (!"Pendiente".equals(estado)) {
             throw new IllegalStateException("El turno no está pendiente");
         }
         estado = "Confirmado";
     }
 
-    String getEstado() {
+    public String getEstado() {
         return estado;
     }
 }
 
 final class TurnoVirtual extends Turno {
+    private final String enlaceReunion;
+
+    public TurnoVirtual(String enlaceReunion) {
+        if (enlaceReunion == null || enlaceReunion.trim().isEmpty()) {
+            throw new IllegalArgumentException("El enlace de reunión es obligatorio");
+        }
+        this.enlaceReunion = enlaceReunion;
+    }
+
+    public String getEnlaceReunion() {
+        return enlaceReunion;
+    }
+}
+
+class Ejemplo {
+    static void confirmar(Turno turno) {
+        turno.confirmarTurno();
+        System.out.println(turno.getEstado());
+    }
+
+    public static void main(String[] args) {
+        confirmar(new Turno());
+        confirmar(new TurnoVirtual("https://ejemplo.org/reunion"));
+    }
 }
 ```
 
-`TurnoVirtual` hereda de `Turno` y puede usarse donde se espera un `Turno`. La operación `confirmarTurno` se hereda sin cambiar su comportamiento, en línea con el ejemplo de LSP documentado.
+En el escenario propuesto, `confirmar` recibe un `Turno` y también admite un `TurnoVirtual`. Ambos comienzan pendientes, utilizan la misma operación heredada y muestran `Confirmado`; el enlace solo añade información propia de la modalidad virtual. Con esa precondición se ilustra una sustitución compatible con LSP sin exigir una condición adicional a quien llama a `confirmar`.
+
+Este caso no prueba LSP para el sistema real: para incorporarlo al proyecto habría que definir el requisito de atención virtual, actualizar el diagrama y verificar que todas las operaciones y reglas de `Turno` se cumplan también para la subclase.

@@ -1,23 +1,18 @@
 # Abstracción
 
-## Aplicación en el sistema
+La abstracción consiste en destacar las operaciones relevantes para quien utiliza un objeto y dejar en segundo plano los detalles de su realización. Permite interactuar con el sistema mediante responsabilidades comprensibles sin conocer toda su organización interna.
 
-La abstracción permite expresar las operaciones esenciales del sistema sin exponer los detalles de cómo se realizan. En el diagrama Facade, `Paciente` y `Administrador` acceden a `GestorTurnosFacade`; este ofrece operaciones de gestión y delega en `ServicioTurnos` y `ServicioNotificaciones`.
+El patrón **Facade**, documentado en el [anexo correspondiente](../PatronDeDisenoEstructural.md), ofrece una entrada simplificada a varios servicios. Se relaciona con **SRP** al distinguir la coordinación de la fachada de las responsabilidades de los servicios; el diagrama por sí solo no demuestra que todas las clases cumplan por completo ese principio.
 
-## Relación con SOLID y patrones
+## Ejemplo en el proyecto
 
-- **Facade:** centraliza la lógica de acceso, simplifica el uso del subsistema y reduce el acoplamiento, tal como señala el diagrama.
-- **SRP:** la separación entre la fachada y los servicios permite distinguir la coordinación de las operaciones de turnos y las notificaciones. El diagrama por sí solo no demuestra que todas las clases cumplan por completo SRP.
+[![Fragmento del diagrama de clases del patrón Facade](../../diagramas/evidencias/facade-solicitud.png)](../../diagramas/evidencias/facade-solicitud.png)
 
-## Diagrama de clases del anexo Facade
+Para el caso de uso **Solicitar Turno**, se seleccionaron `Paciente`, `GestorTurnosFacade`, `ServicioTurnos` y `ServicioNotificaciones`. El paciente utiliza la operación de gestión que ofrece la fachada sin tener que coordinar directamente los dos servicios. La fachada delega la gestión del turno y la notificación a cada servicio. Así oculta al cliente qué colaboradores intervienen y en qué orden se coordinan; la validación y la persistencia forman parte del subsistema descrito en la documentación, pero no se detallan en este fragmento.
 
-La imagen siguiente es la captura para el anexo Facade. Se observan los actores que usan la fachada y los dos servicios a los que delega.
+El fragmento está extraído del diagrama Facade y oculta `Administrador` y la nota explicativa para concentrarse en la solicitud del paciente. La imagen se puede abrir haciendo clic sobre ella.
 
-![Diagrama de clases del patrón Facade](../../diagramas/evidencias/facade.png)
-
-La misma imagen está enlazada desde [PatronDeDisenoEstructural.md](../PatronDeDisenoEstructural.md).
-
-## Código Java
+## Ejemplo de Código
 
 El ejemplo completo usa los nombres y las operaciones de la captura. Es una implementación ilustrativa preparada para este anexo, no código fuente preexistente del proyecto.
 
@@ -81,4 +76,11 @@ final class ServicioNotificaciones {
 }
 ```
 
-El método presenta una operación de alto nivel al cliente y delega los detalles a los servicios, evitando que `Paciente` o `Administrador` deban coordinarlos directamente.
+En un flujo ilustrativo de **Solicitar Turno**:
+
+1. El paciente invoca `gestionarSolicitudTurno()` en la fachada.
+2. La fachada delega la solicitud a `ServicioTurnos`.
+3. La fachada llama a `ServicioNotificaciones` para gestionar el aviso.
+4. Según el caso de uso, el resultado esperado del sistema completo es un turno registrado y notificado.
+
+La abstracción está en la operación de alto nivel que ve el cliente: no necesita conocer la secuencia ni invocar los servicios por separado. El código solo imprime mensajes para ilustrar la coordinación; **no valida disponibilidad, registra turnos ni envía notificaciones reales**, por lo que no demuestra por sí solo el resultado esperado del sistema completo.

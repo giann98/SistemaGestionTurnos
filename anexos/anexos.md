@@ -4,4 +4,4 @@
 + [Anexo - Aplicación de Patrón de Diseño creacional - Singleton](PatronDeDisenoCreacional.md)
 + [Anexo - Aplicación de Patrón de Diseño estructural - Facade](PatronDeDisenoEstructural.md)
 + [Anexo - Aplicación de Patrón de Diseño de comportamiento - Observer](PatronDeDisenoDeComportamiento.md)
-+ [Anexo - Fundamentos de Diseño Orientado a Objetos (Mesa 660073 - Matrícula 148159)](fundamentos-doo-mesa-660073-matricula-148159/fundamentos-doo.md)
++ [Anexo - Fundamentos del Diseño Orientado a Objetos - Mesa N° 660073 - Gian Franco Martin Pasquali](fundamentos-doo-mesa-660073-matricula-148159/fundamentos-doo.md)
