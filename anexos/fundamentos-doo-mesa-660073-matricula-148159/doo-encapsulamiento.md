@@ -6,9 +6,9 @@ Se relaciona con **SRP** porque `Turno` conserva la responsabilidad sobre sus pr
 
 ## Ejemplo en el proyecto
 
-[![Captura de la clase Turno del diagrama general](../../diagramas/evidencias/turno-original.png)](../../diagramas/evidencias/turno-original.png)
+[![Diagrama UML parcial de la clase Turno con todos sus atributos y operaciones](../../diagramas/evidencias/turno-encapsulamiento.svg)](../../diagramas/evidencias/turno-encapsulamiento.svg)
 
-La imagen es una captura de la clase `Turno` del diagrama original y se puede abrir haciendo clic sobre ella. Como el extremo derecho de algunas operaciones queda fuera de la captura, su definición completa es `validarTurnos(fecha, hora, matriculaProf): Boolean` y `modificarTurno(tipo: String): Boolean`.
+La imagen muestra la clase `Turno` del diagrama original en un recorte UML parcial, con todos sus atributos y operaciones visibles. Se puede abrir haciendo clic sobre ella.
 
 Se selecciona `Turno` porque reúne los datos esenciales de una reserva: **fecha y hora** identifican cuándo se atiende; **estado** representa la situación del turno; **matrícula del profesional y documento del paciente** identifican a los participantes. El signo `-` indica que los atributos son privados: otra clase no debería asignar directamente, por ejemplo, `turno.estado` o `turno.documentoPaciente`. Las operaciones públicas marcadas con `+`, como `validarTurnos`, `otorgarTurno` y `modificarTurno`, ofrecen el contrato del diagrama general. Sus implementaciones concretas no están especificadas en ese diagrama.
 

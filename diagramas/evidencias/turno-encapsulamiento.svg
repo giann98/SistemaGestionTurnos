@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" role="img" aria-labelledby="title description">
+  <title id="title">Clase Turno del diagrama UML</title>
+  <desc id="description">Diagrama UML parcial con los atributos y las cuatro operaciones de la clase Turno, tomados del diagrama original.</desc>
+  <rect width="960" height="530" fill="white"/>
+  <rect x="40" y="35" width="880" height="460" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+  <line x1="40" y1="100" x2="920" y2="100" stroke="#333333" stroke-width="2"/>
+  <line x1="40" y1="312" x2="920" y2="312" stroke="#333333" stroke-width="2"/>
+  <text x="480" y="77" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold">«Turno»</text>
+  <g font-family="Arial, sans-serif" font-size="22" fill="#222222">
+    <text x="70" y="143">- fecha: Date</text>
+    <text x="70" y="181">- hora: String</text>
+    <text x="70" y="219">- estado: String</text>
+    <text x="70" y="257">- matriculaProf: Int</text>
+    <text x="70" y="295">- documentoPaciente: Int</text>
+    <text x="70" y="355">+ validarTurnos(fecha, hora, matriculaProf): Boolean</text>
+    <text x="70" y="393">+ otorgarTurno(): Boolean</text>
+    <text x="70" y="431">+ modificarTurno(tipo: String): Boolean</text>
+    <text x="70" y="469">+ historialTurnos(): list&lt;Turno&gt;</text>
+  </g>
+</svg>

@@ -1,12 +1,16 @@
 # Changelog
 
+## Nueva versión — Corrección RC3 (Encapsulamiento)
+
+- Se reemplazó la captura recortada de `Turno` por un diagrama UML parcial donde todos sus atributos y operaciones se ven completos y legibles.
+
 ## Corrección del anexo final - sin publicar
 
 Cambios realizados a partir de la revisión del anexo de fundamentos:
 
 - **RC1 — Herencia:** se aclaró que el diseño actual no muestra herencia entre clases. Se añadió una imagen UML enlazada de `TurnoVirtual` como propuesta futura, no como diseño existente. **Sigue pendiente la validación del docente**, ya que no se incorporó un ejemplo de herencia vigente.
 - **RC2 — Herencia y LSP:** se explicó la posible utilidad del enlace de reunión, el comportamiento heredado y un escenario ilustrativo de sustitución. La atención virtual y su caso de uso se identificaron como hipotéticos.
-- **RC3 — Encapsulamiento:** se reemplazó el diagrama general por una captura enlazada de la clase `Turno` y se transcribieron las firmas que quedan cortadas en la imagen.
+- **RC3 — Encapsulamiento:** se reemplazó el diagrama general por una captura enlazada de la clase `Turno` y se transcribieron las firmas que quedaban cortadas.
 - **RC4 — Encapsulamiento:** se justificó la selección de los atributos privados, las operaciones públicas y la responsabilidad de controlar el acceso al estado de `Turno`.
 - **RC5 — Encapsulamiento:** se explicó que `cambiarEstado` impide asignar valores nulos o vacíos mediante esa operación; se aclaró que el diseño no define una lista completa de estados ni transiciones.
 - **RC6 — Abstracción:** se vinculó el fragmento Facade con el caso de uso Solicitar Turno y se explicó qué coordinación y dependencias oculta la fachada.
