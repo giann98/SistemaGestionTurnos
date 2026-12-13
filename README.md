@@ -15,7 +15,9 @@ El objetivo del sistema es digitalizar y optimizar la gestión de turnos, garant
 Actualmente se avanzó con el proyecto de digitalización y se pudieron armar los diferentes diagramas y escenarios de casos de uso y además realizamos en conjunto con el cliente tarjetas CRC con el objetivo de entender las clases que se van a realizar y sus responsabilidades.
 
 ## Diagramas y diseños ##
-+ [Anexos](anexos.md)
-+ [Diagramas UML](diagramasUML.md)
++ [Anexos](anexos/anexos.md)
++ [Diagramas UML](diagramas/diagramasUML.md)
 + [Herramientas Agile](herramientas_agile.md)
++ [Changelog](changelog.md)
++ [Fundamentos de Diseño Orientado a Objetos - Examen Final](anexos/fundamentos-doo-mesa-660073-matricula-148159/fundamentos-doo.md)
 
